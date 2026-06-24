@@ -3,9 +3,12 @@
 # This list will NOT be the actual "Alias" of RDataFrame (as useless)
 # but "Define" of all this math will be performed
 #
+#
 
-muWP  = 'cut_Tight_HWWW'
-eleWP = 'mvaFall17V2Iso_WP90'
+eleWP='mvaFall17V2Iso_WP90_tthmva_70'
+muWP='cut_Tight_HWWW_tthmva_80'
+
+
 
 
 aliases['PromptGenLepMatch2l'] = {
@@ -14,26 +17,6 @@ aliases['PromptGenLepMatch2l'] = {
 }
 
 
-aliases['SFweightEle'] = {
-    'expr': '1',
-    # 'expr': 'LepSF3l__ele_'+muWP,
-    'samples': mcALL
-}
-
-
-aliases['SFweightMu'] = {
-    'expr': '1',
-    # 'expr': 'LepSF3l__mu_'+muWP,
-    'samples': mcALL
-}
-aliases['SFweightMuUp'] = {
-    'expr': 'LepSF2l__mu_'+muWP+'__Up',
-    'samples': mcALL
-}
-aliases['SFweightMuDown'] = {
-    'expr': 'LepSF2l__mu_'+muWP+'__Do',
-    'samples': mcALL
-}
 
 
 aliases['mumu'] = {
@@ -57,17 +40,21 @@ aliases['LepWPCut'] = {
 
 
 
-# ---------------------------- btagging (new)
-#loose 0.1241
-#medium 0.4184
-#tight 0.7527
+# ---------------------------- btagging
+#
+# b tagging WPs: https://twiki.cern.ch/twiki/bin/view/CMS/BtagRecommendation106XUL18
+#
+#
+# bWP_medium_deepB = '0.4506'
+#
+
 aliases['bVeto'] = {
-    'expr' : 'ROOT::VecOps::Sum(Take(Jet_btagDeepB,CleanJet_jetIdx)[CleanJet_pt > 20 && abs(CleanJet_eta) < 2.5] > 0.4184) == 0',
+    'expr' : 'ROOT::VecOps::Sum(Take(Jet_btagDeepB,CleanJet_jetIdx)[CleanJet_pt > 20 && abs(CleanJet_eta) < 2.5] > 0.4506) == 0',
     'samples': ALL
 }
 
 aliases['bReq'] = {
-    'expr' : 'ROOT::VecOps::Sum(Take(Jet_btagDeepB,CleanJet_jetIdx)[CleanJet_pt > 20 && abs(CleanJet_eta) < 2.5] > 0.4184) >= 1',
+    'expr' : 'ROOT::VecOps::Sum(Take(Jet_btagDeepB,CleanJet_jetIdx)[CleanJet_pt > 20 && abs(CleanJet_eta) < 2.5] > 0.4506) >= 1',
     'samples': ALL
 }
 
@@ -108,24 +95,50 @@ aliases['Jet_PUIDSF_down'] = {
 
 
 
-# data/MC scale factors
-aliases['SFweight'] = {
-    #'expr': ' * '.join(['SFweight2l', 'LepWPCut', 'LepWPSF','Jet_PUIDSF', 'btagSF', 'LepWPttHMVASF']),
-    # 'expr': ' * '.join(['SFweight2l', 'LepWPCut', 'LepWPSF','Jet_PUIDSF', 'btagSF']),
-    # 'expr': ' * '.join(['SFweight2l', 'LepWPCut', 'Jet_PUIDSF', 'btagSF']),
-    'expr': ' * '.join(['SFweight2l', 'LepWPCut']),
-    'samples' : mcALL
+aliases['LepWPSF'] = {
+    'expr': 'LepSF2l__ele_'+eleWP+'__mu_'+muWP,
+    'samples': mcALL
 }
+
+
+# see:
+# https://github.com/latinos/LatinoAnalysis/blob/master/NanoGardener/python/data/formulasToAdd_MC_2017.py
+#
+
+
+# variations
+aliases['SFweightEleUp'] = {
+    'expr': 'LepSF2l__ele_'+eleWP+'__Up',
+    'samples': mcALL
+}
+aliases['SFweightEleDown'] = {
+    'expr': 'LepSF2l__ele_'+eleWP+'__Do',
+    'samples': mcALL
+}
+aliases['SFweightMuUp'] = {
+    'expr': 'LepSF2l__mu_'+muWP+'__Up',
+    'samples': mcALL
+}
+aliases['SFweightMuDown'] = {
+    'expr': 'LepSF2l__mu_'+muWP+'__Do',
+    'samples': mcALL
+}
+
+
+
+
+aliases['Top_pTrw'] = {
+  'expr': '(topGenPt * antitopGenPt > 0.) * (TMath::Sqrt(TMath::Exp(0.0615 - 0.0005 * topGenPt) * TMath::Exp(0.0615 - 0.0005 * antitopGenPt))) + (topGenPt * antitopGenPt <= 0.)',
+  'samples': ['top']
+}
+
+
 
 
 
 
 #
 # external defined variable: c++ code
-#
-# aliases['myVariable'] = {
-#
-# }
 #
 
 # aliases['myVariableMll'] = {
@@ -134,4 +147,27 @@ aliases['SFweight'] = {
 #   'function' : 'calculate_mass',
 #   'samples': mcALL
 # }
+
+
+
+#
+# if some variables are not defined but they are needed as inputs of the TMVA, define them!
+#
+
+aliases['ptj1'] = {
+    'expr': 'CleanJet_pt.size() > 0 ? CleanJet_pt[0] : -9999.',
+    'samples' : ALL
+}
+
+aliases['njet'] = {
+    'expr': 'Sum(CleanJet_pt>30)',
+    'samples' : ALL
+}
+
+aliases['myVariableBDT'] = {
+  'variables': ["pt1", "ptj1", "mll", "njet"],
+  'function' : 'TMVA',
+  'xmlfile'  : 'code/TMVAClassification_BDTG.weights.xml',
+  'samples': ALL
+}
 

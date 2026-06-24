@@ -45,15 +45,7 @@ def nanoGetSampleFiles(path, name):
 # The weights
 #
 
-
-
-# mcCommonWeight = 'baseW * PromptGenLepMatch2l * SFweightMu'
-
-# mcCommonWeight        = 'XSWeight*SFweight*METFilter_MC*PromptGenLepMatch2l'
-
-# mcCommonWeight = 'baseW * PromptGenLepMatch2l * (mumu ? SFweightMu : 1)'
-
-mcCommonWeight = 'XSWeight * SFweight * METFilter_MC * PromptGenLepMatch2l * (mumu ? SFweightMu : 1) * (ee ? SFweightEle : 1)'
+mcCommonWeight = 'XSWeight * SFweight2l * LepWPCut * LepWPSF * Jet_PUIDSF * btagSF * METFilter_MC * PromptGenLepMatch2l'
 
 
 
