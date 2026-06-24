@@ -164,10 +164,10 @@ aliases['njet'] = {
     'samples' : ALL
 }
 
-aliases['myVariableBDT'] = {
-  'variables': ["pt1", "ptj1", "mll", "njet"],
-  'function' : 'TMVA',
-  'xmlfile'  : 'code/TMVAClassification_BDTG.weights.xml',
-  'samples': ALL
-}
+# aliases['myVariableBDT'] = {
+#   'variables': ["pt1", "ptj1", "mll", "njet"],
+#   'function' : 'TMVA',
+#   'xmlfile'  : 'code/TMVAClassification_BDTG.weights.xml',
+#   'samples': ALL
+# }
 
