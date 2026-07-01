@@ -12,23 +12,12 @@ def makeMCDirectory(var=""):
 
 
 
-nuisances['lumi_Uncorrelated'] = {
-    'name'    : 'lumi_13TeV_2017',
+nuisances['lumi_2022EE'] = {
+    'name'    : 'lumi_2022EE',
     'type'    : 'lnN',
-    'samples' : dict((skey, '1.020') for skey in mcALL if skey not in ['tVx'])
+    'samples' : dict((skey, '1.014') for skey in mcALL)
 }
 
-nuisances['lumi_Correlated_Run2'] = {
-    'name'    : 'lumi_13TeV_correlated',
-    'type'    : 'lnN',
-    'samples' : dict((skey, '1.009') for skey in mcALL if skey not in ['tVx'])
-}
-
-nuisances['lumi_Correlated_2017_2018'] = {
-    'name'    : 'lumi_13TeV_1718',
-    'type'    : 'lnN',
-    'samples' : dict((skey, '1.006') for skey in mcALL if skey not in ['tVx'])
-}
 
 
 

@@ -88,7 +88,7 @@ aliases['LepWPCut'] = {
 # B-Tagging WP: https://btv-wiki.docs.cern.ch/ScaleFactors/Run3Summer22/
 #
 #
-# bWP_medium_deepB = '0.0499'
+# loose = '0.0499'
 #
 
 aliases['bVeto'] = {
@@ -173,7 +173,8 @@ aliases['SFweightMuDown'] = {
 
 
 aliases['Top_pTrw'] = {
-  'expr': '(topGenPt * antitopGenPt > 0.) * (TMath::Sqrt(TMath::Exp(0.0615 - 0.0005 * topGenPt) * TMath::Exp(0.0615 - 0.0005 * antitopGenPt))) + (topGenPt * antitopGenPt <= 0.)',
+  'expr': '(topGenPt * antitopGenPt > 0.) * (TMath::Sqrt((0.103*TMath::Exp(-0.0118*topGenPt) - 0.000134*topGenPt + 0.973) * (0.103*TMath::Exp(-0.0118*antitopGenPt) - 0.000134*antitopGenPt + 0.973))) + (topGenPt * antitopGenPt <= 0.)',
+# 'expr': '(topGenPt * antitopGenPt > 0.) * (TMath::Sqrt(TMath::Exp(0.0615 - 0.0005 * topGenPt) * TMath::Exp(0.0615 - 0.0005 * antitopGenPt))) + (topGenPt * antitopGenPt <= 0.)',
   'samples': ['top']
 }
 
