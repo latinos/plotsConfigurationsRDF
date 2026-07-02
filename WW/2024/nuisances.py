@@ -14,8 +14,8 @@ def makeMCDirectory(var=""):
 
 
 
-nuisances['lumi_2023BPix'] = {
-    'name'    : 'lumi_2023BPix',
+nuisances['lumi_2024'] = {
+    'name'    : 'lumi_2024',
     'type'    : 'lnN',
     'samples' : dict((skey, '1.013') for skey in mcALL)
 }
@@ -71,7 +71,7 @@ nuisances['lepscale'] = {
 
 # ------------------- muon efficiency and energy scale
 nuisances['eff_m'] = {
-    'name': 'eff_m_2023',
+    'name': 'eff_m_2024',
     'kind': 'weight',
     'type': 'shape',
     #                        nominal          up               down
