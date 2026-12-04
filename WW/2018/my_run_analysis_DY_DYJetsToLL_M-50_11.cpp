@@ -69,7 +69,7 @@ int main() {
 
     
     // variations for single variable (if available)
-    varied_df = varied_df.Vary("mll", mll_updown, {"mll"}, {"Up", "Down"}, "nuisance_morph_mll");
+    varied_df = varied_df.Vary("mjj", mll_updown, {"mjj"}, {"Up", "Down"}, "nuisance_morph_mjj");
     // variations for single variable (if available)  [end]
 
 

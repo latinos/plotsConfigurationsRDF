@@ -36,12 +36,12 @@ nuisances['lumi_correlated_1718'] = {
 
 
 
-nuisances['test_morph_mll'] = {
-  'name'     : 'nuisance_morph_mll',
+nuisances['test_morph_mjj'] = {
+  'name'     : 'nuisance_morph_mjj',
   'kind'     : 'functionUpDown',
   'type'     : 'shape',
   'external' : 'code/morphmll.c',
-  'variable' : 'mll',
+  'variable' : 'mjj',
   'function' : 'mll_updown',
   'samples'  : dict((skey, ['1','1']) for skey in mcALL),
 }
