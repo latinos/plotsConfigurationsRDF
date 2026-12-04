@@ -36,6 +36,21 @@ nuisances['lumi_correlated_1718'] = {
 
 
 
+nuisances['test_morph_mll'] = {
+  'name'     : 'nuisance_morph_mll',
+  'kind'     : 'functionUpDown',
+  'type'     : 'shape',
+  'external' : 'code/morphmll.c',
+  'variable' : 'mll',
+  'function' : 'mll_updown',
+  'samples'  : dict((skey, ['1','1']) for skey in mcALL),
+}
+
+
+
+
+
+
 # nuisances['fake_syst_e'] = {
 #     'name': 'CMS_fake_syst_e',
 #     'skipCMS' : 1,
@@ -240,18 +255,18 @@ nuisances['jetPUID'] = {
 # }
 
 ##### Jet energy resolution
-nuisances['JER'] = {
-    'name': 'CMS_res_j_2018',
-    'skipCMS' : 1,
-    'kind': 'suffix',
-    'type': 'shape',
-    'mapUp': 'JERup',
-    'mapDown': 'JERdo',
-    'samples': dict((skey, ['1', '1']) for skey in mcALL),
-    'folderUp': makeMCDirectory('JERup_suffix'),
-    'folderDown': makeMCDirectory('JERdo_suffix'),
-    'AsLnN': '0'
-}
+# nuisances['JER'] = {
+#     'name': 'CMS_res_j_2018',
+#     'skipCMS' : 1,
+#     'kind': 'suffix',
+#     'type': 'shape',
+#     'mapUp': 'JERup',
+#     'mapDown': 'JERdo',
+#     'samples': dict((skey, ['1', '1']) for skey in mcALL),
+#     'folderUp': makeMCDirectory('JERup_suffix'),
+#     'folderDown': makeMCDirectory('JERdo_suffix'),
+#     'AsLnN': '0'
+# }
 
 
 

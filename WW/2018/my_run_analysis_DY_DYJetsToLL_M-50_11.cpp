@@ -26,6 +26,10 @@ float new_mass(float mll) {
 }
 
 
+ROOT::RVecF mll_updown(float mll) {
+  return ROOT::RVecF{1.05f * mll, 0.95f * mll};   // {up, down}
+}
+
 
 
 #include <cmath>
@@ -52,19 +56,7 @@ int main() {
     
     auto nominalBranches = getBranchNames(nominal);
 
-//  Variations input files (if any)
-    auto* friend_JERup = new TChain("Events");
-    auto* friend_JERdo = new TChain("Events");
-    friend_JERup->Add("/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano/Summer20UL18_106x_nAODv9_Full2018v9/MCl1loose2018v9__MCCorr2018v9NoJERInHorn__l2tightOR2018v9__JERup_suffix/nanoLatino_DYJetsToLL_M-10to50_NLO__part0.root");
-    friend_JERdo->Add("/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano/Summer20UL18_106x_nAODv9_Full2018v9/MCl1loose2018v9__MCCorr2018v9NoJERInHorn__l2tightOR2018v9__JERdo_suffix/nanoLatino_DYJetsToLL_M-10to50_NLO__part0.root");
-    friend_JERup->Add("/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano/Summer20UL18_106x_nAODv9_Full2018v9/MCl1loose2018v9__MCCorr2018v9NoJERInHorn__l2tightOR2018v9__JERup_suffix/nanoLatino_DYJetsToLL_M-10to50_NLO__part1.root");
-    friend_JERdo->Add("/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano/Summer20UL18_106x_nAODv9_Full2018v9/MCl1loose2018v9__MCCorr2018v9NoJERInHorn__l2tightOR2018v9__JERdo_suffix/nanoLatino_DYJetsToLL_M-10to50_NLO__part1.root");
-    friend_JERup->Add("/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano/Summer20UL18_106x_nAODv9_Full2018v9/MCl1loose2018v9__MCCorr2018v9NoJERInHorn__l2tightOR2018v9__JERup_suffix/nanoLatino_DYJetsToLL_M-10to50_NLO__part2.root");
-    friend_JERdo->Add("/eos/cms/store/group/phys_higgs/cmshww/amassiro/HWWNano/Summer20UL18_106x_nAODv9_Full2018v9/MCl1loose2018v9__MCCorr2018v9NoJERInHorn__l2tightOR2018v9__JERdo_suffix/nanoLatino_DYJetsToLL_M-10to50_NLO__part2.root");
-    nominal->AddFriend(friend_JERup, "JERup");
-    nominal->AddFriend(friend_JERdo, "JERdo");
-    auto varBranches_JERup = getBranchNames(friend_JERup);
-    auto varBranches_JERdo = getBranchNames(friend_JERdo);
+    //  Variations input files (if any)
     ROOT::RDataFrame base_df(*nominal);
     auto varied_df = ROOT::RDF::RNode(base_df);
 
@@ -73,38 +65,12 @@ int main() {
     std::map<std::string, std::vector<ROOT::RDF::RResultPtr<TH2D>>> hist_map_2D;
 
     
-    int suffix_size = 0;
-    std::vector<std::string> columns_redefined = {"mll", "pt1"};
-    suffix_size = 6;
-    for (const auto& branch : varBranches_JERup) {
-      if (int(branch.size()) >= (suffix_size-1) && branch.compare(branch.size() - (suffix_size-1), (suffix_size-1), "JERup") == 0 ) {
-        std::string nomCol = branch.substr(0, branch.size() - suffix_size);
-        if (std::find(nominalBranches.begin(), nominalBranches.end(), nomCol) != nominalBranches.end()
-            && std::find(columns_redefined.begin(), columns_redefined.end(), nomCol) == columns_redefined.end()) {
-          std::string col_type = varied_df.GetColumnType(nomCol);
-          std::string expression = (col_type.find("RVec") != std::string::npos)
-            ? ("ROOT::RVec<" + col_type + ">{" + branch + "}")
-            : ("ROOT::RVec<" + col_type + ">{static_cast<" + col_type + ">(" + branch + ")}");
-          varied_df = varied_df.Vary(nomCol, expression, {"Up"}, "CMS_res_j_2018");
-        };
-      };
-    };
 
-    suffix_size = 6;
-    for (const auto& branch : varBranches_JERdo) {
-      if (int(branch.size()) >= (suffix_size-1) && branch.compare(branch.size() - (suffix_size-1), (suffix_size-1), "JERdo") == 0 ) {
-        std::string nomCol = branch.substr(0, branch.size() - suffix_size);
-        if (std::find(nominalBranches.begin(), nominalBranches.end(), nomCol) != nominalBranches.end()
-            && std::find(columns_redefined.begin(), columns_redefined.end(), nomCol) == columns_redefined.end()) {
-          std::string col_type = varied_df.GetColumnType(nomCol);
-          std::string expression = (col_type.find("RVec") != std::string::npos)
-            ? ("ROOT::RVec<" + col_type + ">{" + branch + "}")
-            : ("ROOT::RVec<" + col_type + ">{static_cast<" + col_type + ">(" + branch + ")}");
-          varied_df = varied_df.Vary(nomCol, expression, {"Down"}, "CMS_res_j_2018");
-        };
-      };
-    };
 
+    
+    // variations for single variable (if available)
+    varied_df = varied_df.Vary("mll", mll_updown, {"mll"}, {"Up", "Down"}, "nuisance_morph_mll");
+    // variations for single variable (if available)  [end]
 
 
     
