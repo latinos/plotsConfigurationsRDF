@@ -188,18 +188,18 @@ nuisances['eff_m'] = {
     'samples': dict((skey, ['SFweightMuUp', 'SFweightMuDown']) for skey in mcALL)
 }
 
-# nuisances['muonpt'] = {
-#     'name': 'CMS_scale_m_2018',
-#     'skipCMS' : 1,
-#     'kind': 'suffix',
-#     'type': 'shape',
-#     'mapUp': 'MupTup',
-#     'mapDown': 'MupTdo',
-#     'samples': dict((skey, ['1', '1']) for skey in mcALL),
-#     'folderUp': makeMCDirectory('MupTup_suffix'),
-#     'folderDown': makeMCDirectory('MupTdo_suffix'),
-#     'AsLnN': '0'
-# }
+nuisances['muonpt'] = {
+    'name': 'CMS_scale_m_2018',
+    'skipCMS' : 1,
+    'kind': 'suffix',
+    'type': 'shape',
+    'mapUp': 'MupTup',
+    'mapDown': 'MupTdo',
+    'samples': dict((skey, ['1', '1']) for skey in mcALL),
+    'folderUp': makeMCDirectory('MupTup_suffix'),
+    'folderDown': makeMCDirectory('MupTdo_suffix'),
+    'AsLnN': '0'
+}
 
 
 ### PU ID SF uncertainty
@@ -255,18 +255,18 @@ nuisances['jetPUID'] = {
 # }
 
 ##### Jet energy resolution
-# nuisances['JER'] = {
-#     'name': 'CMS_res_j_2018',
-#     'skipCMS' : 1,
-#     'kind': 'suffix',
-#     'type': 'shape',
-#     'mapUp': 'JERup',
-#     'mapDown': 'JERdo',
-#     'samples': dict((skey, ['1', '1']) for skey in mcALL),
-#     'folderUp': makeMCDirectory('JERup_suffix'),
-#     'folderDown': makeMCDirectory('JERdo_suffix'),
-#     'AsLnN': '0'
-# }
+nuisances['JER'] = {
+    'name': 'CMS_res_j_2018',
+    'skipCMS' : 1,
+    'kind': 'suffix',
+    'type': 'shape',
+    'mapUp': 'JERup',
+    'mapDown': 'JERdo',
+    'samples': dict((skey, ['1', '1']) for skey in mcALL),
+    'folderUp': makeMCDirectory('JERup_suffix'),
+    'folderDown': makeMCDirectory('JERdo_suffix'),
+    'AsLnN': '0'
+}
 
 
 
