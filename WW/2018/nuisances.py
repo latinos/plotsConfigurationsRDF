@@ -36,6 +36,21 @@ nuisances['lumi_correlated_1718'] = {
 
 
 
+nuisances['test_morph_mjj'] = {
+  'name'     : 'nuisance_morph_mjj',
+  'kind'     : 'functionUpDown',
+  'type'     : 'shape',
+  'external' : 'code/morphmll.c',
+  'variable' : 'mjj',
+  'function' : 'mll_updown',
+  'samples'  : dict((skey, ['1','1']) for skey in mcALL),
+}
+
+
+
+
+
+
 # nuisances['fake_syst_e'] = {
 #     'name': 'CMS_fake_syst_e',
 #     'skipCMS' : 1,
@@ -173,18 +188,18 @@ nuisances['eff_m'] = {
     'samples': dict((skey, ['SFweightMuUp', 'SFweightMuDown']) for skey in mcALL)
 }
 
-# nuisances['muonpt'] = {
-#     'name': 'CMS_scale_m_2018',
-#     'skipCMS' : 1,
-#     'kind': 'suffix',
-#     'type': 'shape',
-#     'mapUp': 'MupTup',
-#     'mapDown': 'MupTdo',
-#     'samples': dict((skey, ['1', '1']) for skey in mcALL),
-#     'folderUp': makeMCDirectory('MupTup_suffix'),
-#     'folderDown': makeMCDirectory('MupTdo_suffix'),
-#     'AsLnN': '0'
-# }
+nuisances['muonpt'] = {
+    'name': 'CMS_scale_m_2018',
+    'skipCMS' : 1,
+    'kind': 'suffix',
+    'type': 'shape',
+    'mapUp': 'MupTup',
+    'mapDown': 'MupTdo',
+    'samples': dict((skey, ['1', '1']) for skey in mcALL),
+    'folderUp': makeMCDirectory('MupTup_suffix'),
+    'folderDown': makeMCDirectory('MupTdo_suffix'),
+    'AsLnN': '0'
+}
 
 
 ### PU ID SF uncertainty
