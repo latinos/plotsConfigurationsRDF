@@ -8,11 +8,10 @@ structure['DY']  = {
 }
 
 structure['top'] = {
-    'isSignal' : 1,
+    'isSignal' : 0,
     'isData'   : 0,
     #'scaleSampleForDatacard' : 10 # scaling signal to have sensitivity
 }
-
 
 structure['tVx']  = {
     'isSignal' : 0,
@@ -104,31 +103,31 @@ structure['OSWW']  = {
     'isData'   : 0,
 }
 
-# # Signals
+# Signals
 # structure['VBS_SSWW']  = {
 #     'isSignal' : 1,
 #     'isData'   : 0,
 # }
 
-# structure['VBS_SSWW_WWCM_LL']  = {
-#     'isSignal' : 1,
-#     'isData'   : 0,
-# }
-
-# structure['VBS_SSWW_WWCM_TL']  = {
-#     'isSignal' : 1,
-#     'isData'   : 0,
-# }
-
-# structure['VBS_SSWW_WWCM_TT']  = {
-#     'isSignal' : 1,
-#     'isData'   : 0,
-# }
-
-structure['WW_EWK']  = {
+structure['VBS_SSWW_WWCM_LL']  = {
     'isSignal' : 1,
     'isData'   : 0,
 }
+
+structure['VBS_SSWW_WWCM_TL']  = {
+    'isSignal' : 1,
+    'isData'   : 0,
+}
+
+structure['VBS_SSWW_WWCM_TT']  = {
+    'isSignal' : 1,
+    'isData'   : 0,
+}
+
+# structure['WW_EWK']  = {
+#     'isSignal' : 0,
+#     'isData'   : 0,
+# }
 
 structure['WW_QCD']  = {
     'isSignal' : 0,
@@ -145,7 +144,6 @@ structure['Fake']  = {
     'isSignal' : 0,
     'isData'   : 0,
 }
-
 
 # Data
 structure['DATA']  = {

@@ -32,7 +32,26 @@ variables['nlep'] = {
 }
 
 
-'''
+### mcortino
+# variables['nPU'] = {
+#     'name' : 'Pileup_nPU', ## data does not have it! (thus Fake)
+#     'range': (100, 0, 100),
+#     'xaxis': 'nPU',
+#     'fold' : 2
+# }
+variables['npvs'] = {
+    'name' : 'PV_npvs',
+    'range': (25, 0, 100),
+    'xaxis': 'n_vtx',
+    'fold' : 2
+}
+variables['npvs_good'] = {
+    'name' : 'PV_npvsGood',
+    'range': (25, 0, 100),
+    'xaxis': 'n_vtx_good',
+    'fold' : 2
+}
+###
 # ------------------------------------------------
 # Lepton kinematics
 # ------------------------------------------------
@@ -160,7 +179,6 @@ variables['etaj2'] = {
     'fold' : 0
 }
 
-'''
 
 # ------------------------------------------------
 # VBS dijet system
@@ -207,7 +225,7 @@ variables['Rpt'] = {
     'fold' : 2
 }
 
-'''
+
 
 # ------------------------------------------------
 # Lepton-jet variables (nonprompt discrimination)
@@ -313,5 +331,3 @@ variables['mllVSmjj'] = {
     'fold' : 3,
     'is2d' : 1
 }
-
-'''

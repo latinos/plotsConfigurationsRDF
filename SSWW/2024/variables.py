@@ -53,7 +53,7 @@ variables['npvs_good'] = {
 ###
 
 
-'''
+
 
 # ------------------------------------------------
 # Lepton kinematics
@@ -182,7 +182,7 @@ variables['etaj2'] = {
     'fold' : 0
 }
 
-'''
+
 
 # ------------------------------------------------
 # VBS dijet system
@@ -230,7 +230,7 @@ variables['Rpt'] = {
 }
 
 
-'''
+
 
 # ------------------------------------------------
 # Lepton-jet variables (nonprompt discrimination)
@@ -337,4 +337,3 @@ variables['mllVSmjj'] = {
     'is2d' : 1
 }
 
-'''

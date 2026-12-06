@@ -532,4 +532,3 @@ for _tag, _flav, _wp in [('Ele', 'ele', eleWP), ('Mu', 'mu', muWP)]:
 #   'xmlfile'  : 'code/TMVAClassification_BDTG.weights.xml',
 #   'samples': ALL
 # }
-

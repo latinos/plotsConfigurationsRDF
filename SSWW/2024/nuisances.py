@@ -1,8 +1,8 @@
-mcProduction       = 'Summer24_150x_nAODv15_Full2024v15'
+mcProduction       = 'Summer24_150x_nAODv15_Full2024v15__old'
 mcSteps            = 'MCl2loose2024v15__MCCorr2024v15__JERFrom23BPix__l2tight'
-dataRecoMuon       = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_Muon'
-dataRecoEGamma     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_EGamma'
-dataRecoMuonEG     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_MuonEG'
+dataRecoMuon       = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_Muon__old'
+dataRecoEGamma     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_EGamma__old'
+dataRecoMuonEG     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_MuonEG__old'
 dataSteps          = 'DATAl2loose2024v15__l2loose'
 fakeSteps          = 'DATAl2loose2024v15__l2loose'
 
@@ -37,7 +37,7 @@ fakeDirectoryMuonEG = os.path.join(treeBaseDir, dataRecoMuonEG, fakeSteps)
 dataDirectoryMuonEG = os.path.join(treeBaseDir, dataRecoMuonEG, dataSteps)
 print(treeBaseDir)
 
-'''
+
 # merge cuts
 _mergedCuts = []
 for cut in list(cuts.keys()):
@@ -62,7 +62,7 @@ cuts2j = _mergedCuts
 # 2025: 125.07 fb⁻¹ (±5%) — preliminare
 # 2026: nessuna incertezza disponibile ancora
 
-'''
+
 
 nuisances['lumi_1'] = {
     'name': 'lumi_1',
@@ -82,8 +82,6 @@ nuisances['lumi_3'] = {
     'samples': dict((skey, '1.0144') for skey in mc)
 }
 
-
-'''
 
 nuisances['JER'] = {
     'name': 'CMS_res_j_2024',
@@ -166,7 +164,7 @@ nuisances['lepres'] = {
     'AsLnN': '0'
 }
 
-'''
+
 
 # # ## B-tagger
 # # Fixed BTV SF variations
@@ -194,7 +192,7 @@ for flavour in ['bc', 'light']:
 
 ### NLO signal SF uncertainty
 nlosig_types = { ### should match the one in aliases.py
-    'WW': {'hist': 'hWW13p6_KF_CMS', 'samples': ['VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT', 'WW_EWK']},
+    'WW': {'hist': 'hWW_KF_CMS', 'samples': ['VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT', 'WW_EWK']},
     'WZ': {'hist': 'hWZ_KF_CMS', 'samples': ['WZJJ_EWK', 'WZSJJ_EWK']},
 }
 
@@ -212,7 +210,7 @@ for stype, cfg in nlosig_types.items():
 
 
 
-'''
+''' ### LEGACY
 # for source in nuisance_sources['bc']:
 #     btag_syst = [f'btagSFbc_up_{source}/btagSFbc', f'btagSFbc_down_{source}/btagSFbc']
 #     if source == 'statistic':
@@ -254,6 +252,8 @@ for stype, cfg in nlosig_types.items():
 #        'type': 'shape',
 #        'samples': dict((skey, btag_syst) for skey in mc),
 #    }
+'''
+
 
 ##### Trigger Scale Factors                                                                                                                                                                                
 
@@ -329,7 +329,7 @@ _qcdScaleGroups = {
     # polarised ones are its decomposition), so one correlated parameter.
     # the inclusive VBS_SSWW is commented out in samples.py (it double counts
     # WW_EWK + WW_QCD + WW_Int); add it back here if it is ever re-enabled.
-    'QCDscale_VBS_SSWW' : ['WW_EWK', 'VBS_SSWW', 'VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT'],
+    'QCDscale_VBS_SSWW' : ['WW_EWK', 'VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT'], # VBS_SSWW
     'QCDscale_SSWW_QCD' : ['WW_QCD', 'WW_Int'],
 
     # --- WZ, split EWK / QCD exactly as groupPlot does in plot.py
@@ -505,6 +505,8 @@ nuisances['QCDscale_CRSR_accept_dytt']  = {
               }
 
 
+
+''' ### LEGACY
 # nuisances['electronpt'] = {
 #     'name': 'scale_e_2017_UL',
 #     'kind': 'suffix',
@@ -515,8 +517,6 @@ nuisances['QCDscale_CRSR_accept_dytt']  = {
 #     'folderUp': makeMCDirectory('ElepTup_suffix'),
 #     'folderDown': makeMCDirectory('ElepTdo_suffix'),
 # }
-
-
 
 # ##### Lepton scale
 # nuisances['lepscale'] = {
@@ -531,9 +531,6 @@ nuisances['QCDscale_CRSR_accept_dytt']  = {
 #     'AsLnN': '0'
 # }
 
-
-
-
 # # ------------------- muon efficiency and eff_ scale
 # nuisances['eff_m'] = {
 #     'name': 'eff_m_2024',
@@ -542,4 +539,5 @@ nuisances['QCDscale_CRSR_accept_dytt']  = {
 #     #                        nominal          up               down
 #     'samples': dict((skey, ['SFweightMu','SFweightMuUp', 'SFweightMuDown']) for skey in mc) ### mcortino: mc was mcALL originally, but I think it gor renamed?
 # }
+
 '''

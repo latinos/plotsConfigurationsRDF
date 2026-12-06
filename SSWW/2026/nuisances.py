@@ -1,8 +1,8 @@
-mcProduction       = 'Summer24_150x_nAODv15_Full2024v15'
+mcProduction       = 'Summer24_150x_nAODv15_Full2024v15__old'
 mcSteps            = 'MCl2loose2024v15__MCCorr2024v15__JERFrom23BPix__l2tight'
-dataRecoEGamma     = 'Run2026_PromptBD_nAODv15_Full2026v15_EGamma'
-dataRecoMuon       = 'Run2026_PromptBD_nAODv15_Full2026v15_Muon'
-dataRecoMuonEG     = 'Run2026_PromptBD_nAODv15_Full2026v15_MuonEG'
+dataRecoEGamma     = 'Run2026_PromptBD_nAODv15_Full2026v15_EGamma__old'
+dataRecoMuon       = 'Run2026_PromptBD_nAODv15_Full2026v15_Muon__old'
+dataRecoMuonEG     = 'Run2026_PromptBD_nAODv15_Full2026v15_MuonEG__old'
 dataSteps          = 'DATAl2loose2026v15__l2loose'
 fakeSteps          = 'DATAl2loose2026v15__l2loose'
 
@@ -37,7 +37,7 @@ fakeDirectoryMuonEG = os.path.join(treeBaseDir, dataRecoMuonEG, fakeSteps)
 dataDirectoryMuonEG = os.path.join(treeBaseDir, dataRecoMuonEG, dataSteps)
 print(treeBaseDir)
 
-'''
+
 # merge cuts
 _mergedCuts = []
 for cut in list(cuts.keys()):
@@ -62,7 +62,7 @@ cuts2j = _mergedCuts
 # 2025: 125.07 fb⁻¹ (±5%) — preliminare
 # 2026: nessuna incertezza disponibile ancora
 
-'''
+
 nuisances['lumi_1'] = {
     'name': 'lumi_1',
     'type': 'lnN',
@@ -81,7 +81,7 @@ nuisances['lumi_3'] = {
     'samples': dict((skey, '1.0144') for skey in mc)
 }
 
-'''
+
 nuisances['JER'] = {
     'name': 'CMS_res_j_2024',
     'skipCMS' : 1,
@@ -116,19 +116,19 @@ for js in jes_sources:
 
 # #BUGGED FIXME TODO
 
-# nuisances['MET'] = {
-#     'name': 'CMS_scale_met_2024',
-#     'skipCMS' : 1,
-#     'kind': 'suffix',
-#     'type': 'shape',
-#     'mapUp': 'unclustEnup',
-#     'mapDown': 'unclustEndo',
-#     #'separator': '__',
-#     'samples': dict((skey, ['1', '1']) for skey in mc),
-#     'folderUp': makeMCDirectory('unclustEnup_suffix'),
-#     'folderDown': makeMCDirectory('unclustEndo_suffix'),
-#     'AsLnN': '0'
-# }
+nuisances['MET'] = {
+    'name': 'CMS_scale_met_2024',
+    'skipCMS' : 1,
+    'kind': 'suffix',
+    'type': 'shape',
+    'mapUp': 'unclustEnup',
+    'mapDown': 'unclustEndo',
+    #'separator': '__',
+    'samples': dict((skey, ['1', '1']) for skey in mc),
+    'folderUp': makeMCDirectory('unclustEnup_suffix'),
+    'folderDown': makeMCDirectory('unclustEndo_suffix'),
+    'AsLnN': '0'
+}
 
 
 ##### Lepton scale
@@ -161,7 +161,7 @@ nuisances['lepres'] = {
     'AsLnN': '0'
 }
 
-'''
+
 
 # # ## B-tagger
 # # Fixed BTV SF variations
@@ -204,7 +204,7 @@ for stype, cfg in nlosig_types.items():
     }
 ###
 
-'''
+''' ### LEGACY
 
 # for source in nuisance_sources['bc']:
 #     btag_syst = [f'btagSFbc_up_{source}/btagSFbc', f'btagSFbc_down_{source}/btagSFbc']
@@ -247,6 +247,7 @@ for stype, cfg in nlosig_types.items():
 #        'type': 'shape',
 #        'samples': dict((skey, btag_syst) for skey in mc),
 #    }
+'''
 
 ##### Trigger Scale Factors                                                                                                                                                                                
 
@@ -322,8 +323,7 @@ _qcdScaleGroups = {
     # polarised ones are its decomposition), so one correlated parameter.
     # the inclusive VBS_SSWW is commented out in samples.py (it double counts
     # WW_EWK + WW_QCD + WW_Int); add it back here if it is ever re-enabled.
-    'QCDscale_VBS_SSWW' : ['VBS_SSWW', 'WW_EWK',
-                           'VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT'],
+    'QCDscale_VBS_SSWW' : ['WW_EWK', 'VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT'], # VBS_SSWW
     'QCDscale_SSWW_QCD' : ['WW_QCD', 'WW_Int'],
 
     # --- WZ, split EWK / QCD exactly as groupPlot does in plot.py
@@ -456,7 +456,7 @@ nuisances['WWnorm2j']  = {
                'name'  : 'CMS_hww_WWnorm2j',
                'skipCMS' : 1,
                'samples'  : {
-                   'WWjj_QCD' : '1.00',
+                   'WW_QCD' : '1.00', # 'WWjj_QCD' was 'WW_QCD', is it right?
                    },
                'type'  : 'rateParam',
                'cuts'  : cuts2j
@@ -499,7 +499,7 @@ nuisances['QCDscale_CRSR_accept_dytt']  = {
               }
 
 
-
+''' ### LEGACY
 # # # nuisances['electronpt'] = {
 # # #     'name': 'scale_e_2017_UL',
 # # #     'kind': 'suffix',

@@ -476,7 +476,7 @@ nlosig_path = NLOsig_SFs
 nlosig_shifts = ['', 'Up', 'Down']
 
 nlosig_types = {
-    'WW': {'hist': 'hWW13p6_KF_CMS', 'samples': ['VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT', 'WW_EWK']},
+    'WW': {'hist': 'hWW_KF_CMS', 'samples': ['VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT', 'WW_EWK']},
     'WZ': {'hist': 'hWZ_KF_CMS', 'samples': ['WZJJ_EWK', 'WZSJJ_EWK']},
 }
 
@@ -500,7 +500,7 @@ for stype, cfg in nlosig_types.items():
 # Each factor switches on the same pinned size, so the product is the
 # single-multiplicity weight of whichever region the event belongs to.
 aliases['SFweight'] = {
-    'expr': ' * '.join(['SFweightNl', 'LepWPCutN', 'LepWPSFN', 'btagSFbc', 'btagSFlight']), ### mcortino: should i add 'NLOsignalSF'?
+    'expr': ' * '.join(['SFweightNl', 'LepWPCutN', 'LepWPSFN', 'btagSFbc', 'btagSFlight']),
     'samples': mc
 }
 

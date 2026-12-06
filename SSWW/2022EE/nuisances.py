@@ -1,6 +1,6 @@
-mcProduction = 'Summer22EE_130x_nAODv12_Full2022v12'
+mcProduction = 'Summer22EE_130x_nAODv12_Full2022v12__old'
 mcSteps = 'MCl2loose2022EEv12__MCCorr2022EEv12JetScaling__l2tight'
-dataReco = 'Run2022EE_Prompt_nAODv12_Full2022v12'
+dataReco = 'Run2022EE_Prompt_nAODv12_Full2022v12__old'
 fakeSteps = 'DATAl2loose2022EEv12__l2loose'
 dataSteps = 'DATAl2loose2022EEv12__l2loose'
 
@@ -30,7 +30,7 @@ fakeDirectory = os.path.join(treeBaseDir, dataReco, fakeSteps)
 dataDirectory = os.path.join(treeBaseDir, dataReco, dataSteps)
 print(treeBaseDir)
 
-'''
+
 # merge cuts
 _mergedCuts = []
 for cut in list(cuts.keys()):
@@ -54,7 +54,7 @@ cuts2j = _mergedCuts
 # 2024: 110.11 fb⁻¹ (±1.6%)
 # 2025: 125.07 fb⁻¹ (±5%) — preliminare
 # 2026: nessuna incertezza disponibile ancora
-'''
+
 
 nuisances['lumi_1'] = {
     'name': 'lumi_1',
@@ -62,7 +62,7 @@ nuisances['lumi_1'] = {
     'samples': dict((skey, '1.0138') for skey in mc)
 }
 
-'''
+
 nuisances['JER'] = {
     'name': 'CMS_res_j_2022EE',
     'skipCMS' : 1,
@@ -94,19 +94,19 @@ for js in jes_sources:
         'AsLnN': '0'
     }
 
-# nuisances['MET'] = {
-#     'name': 'CMS_scale_met_2022EE',
-#     'skipCMS' : 1,
-#     'kind': 'suffix',
-#     'type': 'shape',
-#     'mapUp': 'unclustEnup',
-#     'mapDown': 'unclustEndo',
-#     #'separator': '__',
-#     'samples': dict((skey, ['1', '1']) for skey in mc),
-#     'folderUp': makeMCDirectory('unclustEnup_suffix'),
-#     'folderDown': makeMCDirectory('unclustEndo_suffix'),
-#     'AsLnN': '0'
-# }
+nuisances['MET'] = {
+    'name': 'CMS_scale_met_2022EE',
+    'skipCMS' : 1,
+    'kind': 'suffix',
+    'type': 'shape',
+    'mapUp': 'unclustEnup',
+    'mapDown': 'unclustEndo',
+    #'separator': '__',
+    'samples': dict((skey, ['1', '1']) for skey in mc),
+    'folderUp': makeMCDirectory('unclustEnup_suffix'),
+    'folderDown': makeMCDirectory('unclustEndo_suffix'),
+    'AsLnN': '0'
+}
 
 ##### Lepton scale
 nuisances['lepscale'] = {
@@ -137,7 +137,7 @@ nuisances['lepres'] = {
     'folderDown': makeMCDirectory('leptonResolutiondo_suffix'),
     'AsLnN': '0'
 }
-'''
+
 
 # # ## B-tagger
 # # Fixed BTV SF variations
@@ -181,7 +181,7 @@ for stype, cfg in nlosig_types.items():
     }
 ###
 
-'''
+''' ### LEGACY
 
 # for source in nuisance_sources['bc']:
 #     btag_syst = [f'btagSFbc_up_{source}/btagSFbc', f'btagSFbc_down_{source}/btagSFbc']
@@ -224,7 +224,7 @@ for stype, cfg in nlosig_types.items():
 # #        'type': 'shape',
 # #        'samples': dict((skey, btag_syst) for skey in mc),
 # #    }
-
+'''
 # ##### Trigger Scale Factors                                                                                                                                                                                
 
 trig_syst = ['TriggerSFWeight_2l_u/TriggerSFWeight_2l', 'TriggerSFWeight_2l_d/TriggerSFWeight_2l']
@@ -299,8 +299,7 @@ _qcdScaleGroups = {
     # polarised ones are its decomposition), so one correlated parameter.
     # the inclusive VBS_SSWW is commented out in samples.py (it double counts
     # WW_EWK + WW_QCD + WW_Int); add it back here if it is ever re-enabled.
-    'QCDscale_VBS_SSWW' : ['VBS_SSWW', 'WW_EWK',
-                           'VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT'],
+    'QCDscale_VBS_SSWW' : ['WW_EWK', 'VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT'], # VBS_SSWW
     'QCDscale_SSWW_QCD' : ['WW_QCD', 'WW_Int'],
 
     # --- WZ, split EWK / QCD exactly as groupPlot does in plot.py
@@ -433,7 +432,7 @@ nuisances['WWnorm2j']  = {
                'name'  : 'CMS_hww_WWnorm2j',
                'skipCMS' : 1,
                'samples'  : {
-                   'WWjj_QCD' : '1.00',
+                   'WW_QCD' : '1.00', # 'WWjj_QCD' was 'WW_QCD', is it right?
                    },
                'type'  : 'rateParam',
                'cuts'  : cuts2j
@@ -475,5 +474,3 @@ nuisances['QCDscale_CRSR_accept_dytt']  = {
                 ]
               }
 
-
-'''

@@ -8,11 +8,11 @@ lhesamples = [skey for skey in mc if skey not in ('ggWW', 'ZZ', 'WW_DPS')] ### m
 
 
 mcProductions = {
-    '2022':         'Summer22_130x_nAODv12_Full2022v12',
-    '2022EE':       'Summer22EE_130x_nAODv12_Full2022v12',
-    '2023':         'Summer23_130x_nAODv12_Full2023v12',
-    '2023BPix':     'Summer23BPix_130x_nAODv12_Full2023BPixv12',
-    '2024':         'Summer24_150x_nAODv15_Full2024v15'
+    '2022':         'Summer22_130x_nAODv12_Full2022v12__old',
+    '2022EE':       'Summer22EE_130x_nAODv12_Full2022v12__old',
+    '2023':         'Summer23_130x_nAODv12_Full2023v12__old',
+    '2023BPix':     'Summer23BPix_130x_nAODv12_Full2023BPixv12__old',
+    '2024':         'Summer24_150x_nAODv15_Full2024v15__old'
 }
 mcStepss = {
     '2022':         'MCl2loose2022v12__MCCorr2022v12JetScaling__l2tight',
@@ -91,21 +91,21 @@ for y in years: # yes i know, rewriting the non year specific nuisances
 
 # #BUGGED FIXME TODO
 # '''
-# for y in years:
-    # nuisances[f'MET_{y}'] = {
-    #     'name': f'CMS_scale_met_{y}',
-    #     'skipCMS' : 1,
-    #     'kind': 'suffix',
-    #     'type': 'shape',
-    #     'mapUp': 'unclustEnup',
-    #     'mapDown': 'unclustEndo',
-    #     #'separator': '__',
-    #     'samples': dict((skey, ['1', '1']) for skey in mc),
-    #     'folderUp': makeMCDirectory('unclustEnup_suffix'),
-    #     'folderDown': makeMCDirectory('unclustEndo_suffix'),
-    #     'AsLnN': '0'
-    # }
-# '''
+for y in years:
+    nuisances[f'MET_{y}'] = {
+        'name': f'CMS_scale_met_{y}',
+        'skipCMS' : 1,
+        'kind': 'suffix',
+        'type': 'shape',
+        'mapUp': 'unclustEnup',
+        'mapDown': 'unclustEndo',
+        #'separator': '__',
+        'samples': dict((skey, ['1', '1']) for skey in mc),
+        'folderUp': makeMCDirectory('unclustEnup_suffix', y),
+        'folderDown': makeMCDirectory('unclustEndo_suffix', y),
+        'AsLnN': '0'
+    }
+
 
 ##### Lepton scale
 for y in years:
@@ -241,7 +241,7 @@ _qcdScaleGroups = {
     # polarised ones are its decomposition), so one correlated parameter.
     # the inclusive VBS_SSWW is commented out in samples.py (it double counts
     # WW_EWK + WW_QCD + WW_Int); add it back here if it is ever re-enabled.
-    'QCDscale_VBS_SSWW' : ['WW_EWK'], # 'VBS_SSWW','VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT'],
+    'QCDscale_VBS_SSWW' : ['VBS_SSWW_WWCM_LL', 'VBS_SSWW_WWCM_TL', 'VBS_SSWW_WWCM_TT'], # 'VBS_SSWW', 'WW_EWK',
     'QCDscale_SSWW_QCD' : ['WW_QCD', 'WW_Int'],
 
     # --- WZ, split EWK / QCD exactly as groupPlot does in plot.py
@@ -340,7 +340,7 @@ for y in years:
         'samples': {
             'Fake': ['fakeWMuUp', 'fakeWMuDown'],
         }
-    }
+}
 
 for y in years:
     nuisances[f'fake_mu_stat_{y}'] = {
@@ -373,7 +373,7 @@ nuisances['DYttnorm2j']  = {
                    },
                'type'  : 'rateParam',
                'cuts'  : cuts2j
-              }
+}
 
 nuisances['WWnorm2j']  = {
                'name'  : 'CMS_hww_WWnorm2j',

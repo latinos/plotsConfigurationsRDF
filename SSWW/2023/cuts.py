@@ -46,6 +46,7 @@ cuts['preselections_WZ'] = { ### mcortino
 #     'expr': (
 #         'bVeto'
 #         ' && PuppiMET_pt < 30'
+### missing ' && mtw1 < 20'?
 #         ' && !('
 #         '    Lepton_pt.size() == 2'
 #         '    && (Lepton_pdgId[0] + Lepton_pdgId[1]) == 0'
@@ -67,6 +68,7 @@ cuts['preselections_WZ'] = { ### mcortino
 #     'expr': (
 #         'bVeto'
 #         ' && PuppiMET_pt < 30'
+### missing ' && mtw1 < 20'?
 #         ' && Lepton_pt.size() == 2'
 #         ' && (Lepton_pdgId[0] + Lepton_pdgId[1]) == 0'
 #         ' && mll > 60 && mll < 120'
@@ -86,6 +88,7 @@ cuts['preselections_WZ'] = { ### mcortino
 #     'expr': (
 #         'bReq'
 #         ' && PuppiMET_pt < 30'
+### missing ' && mtw1 < 20'?
 #         ' && !('
 #         '    Lepton_pt.size() == 2'
 #         '    && (Lepton_pdgId[0] + Lepton_pdgId[1]) == 0'
