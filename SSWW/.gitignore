@@ -9,3 +9,6 @@
 */datacards
 */snapshots
 */rootFile
+
+# configuration archives
+**/configurations/**
