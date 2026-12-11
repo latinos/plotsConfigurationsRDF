@@ -5,11 +5,11 @@ searchFiles = SearchFiles()
 useXROOTD = False
 redirector = 'root://eoscms.cern.ch/'
 
-mcProduction       = 'Summer24_150x_nAODv15_Full2024v15'
+mcProduction       = 'Summer24_150x_nAODv15_Full2024v15__old'
 mcSteps            = 'MCl2loose2024v15__MCCorr2024v15__JERFrom23BPix__l2tight'
-dataRecoEGamma     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_EGamma'
-dataRecoMuon       = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_Muon'
-dataRecoMuonEG     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_MuonEG'
+dataRecoEGamma     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_EGamma__old'
+dataRecoMuon       = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_Muon__old'
+dataRecoMuonEG     = 'Run2024_ReRecoCDE_PromptFGHI_nAODv15_Full2024v15_MuonEG__old'
 dataSteps          = 'DATAl2loose2024v15__l2loose'
 
 ##############################################
@@ -36,6 +36,8 @@ dataDirectoryMuonEG = os.path.join(treeBaseDir, dataRecoMuonEG, dataSteps)
 
 def nanoGetSampleFiles(path, name):
   _files = searchFiles.searchFiles(path, name, redirector=redirector)
+  if len(_files)==0:
+    print('zero files found!', path, name)
   return  {name : _files}
 
 
@@ -120,8 +122,8 @@ samples['DY'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 
@@ -148,8 +150,8 @@ samples['top'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 addSubSampleWeights (samples, 'top', 'TTTo2L2Nu', 'Top_pTrw')
 
@@ -173,8 +175,8 @@ samples['tVx'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 ##########################################
@@ -205,8 +207,8 @@ samples['ggWW'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 ##########
@@ -219,10 +221,10 @@ samples['ggWW'] = {
 files = nanoGetSampleFiles(mcDirectory, 'WZJJ_EWK')
 samples['WZJJ_EWK'] = {
     'name': files,
-    'weight': mcCommonWeight + ' * (Gen_ZGstar_mass >= 50)',
+    'weight': mcCommonWeight + ' * (Gen_ZGstar_mass >= 50)' + ' * (NLOsignalSFWZ)', ### mcortino: added NLO SF
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 files = nanoGetSampleFiles(mcDirectory, 'WZTo3LNu')
@@ -231,8 +233,8 @@ samples['WZJJ_QCD'] = {
     'name': files,
     'weight': mcCommonWeight + ' * (Gen_ZGstar_mass >= 50)',
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 files = nanoGetSampleFiles(mcDirectory, 'WZJJ_Interference')
@@ -241,8 +243,8 @@ samples['WZJJ_Int'] = {
     'name': files,
     'weight': mcCommonWeight + ' * (Gen_ZGstar_mass >= 50)',
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 # ZZto2L2Nu-2Jets_QCD_TuneCP5_13p6TeV_madgraph-pythia8
@@ -266,8 +268,8 @@ samples['ZZ'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }   
 
 # WW_DoubleScattering_TuneCP5_13p6TeV_pythia8
@@ -276,8 +278,8 @@ samples['WW_DPS'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }    
 
 # ##################
@@ -292,36 +294,45 @@ samples['WW_DPS'] = {
 # DYGto2LG-1Jets_MLL-50_PTG-400to600_TuneCP5_13p6TeV_amcatnloFXFX-pythia8
 # DYGto2LG-1Jets_MLL-50_PTG-600_TuneCP5_13p6TeV_amcatnloFXFX-pythia8
 
-files = nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-10to100') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-100to200') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-200') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-10to100') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-100to200') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-200to400') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-400to600') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-600')
+
+
+### mcortino: should add Bin- between Jets and MLL?
+files = nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-4to50') | \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50') ###
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-4to50_PTG-10to100') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-4to50_PTG-100to200') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-4to50_PTG-200') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50_PTG-10to100') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50_PTG-100to200') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50_PTG-200to400') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50_PTG-400to600') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50_PTG-600') | \
+
 
 samples['Zg'] = {
     'name': files,
     'weight': mcCommonWeightNoMatch + '*(Gen_ZGstar_mass <= 0)',
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 # /WGtoLNuG-1Jets_TuneCP5_13p6TeV_amcatnloFXFX-pythia8
-files = nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG10to100') | \
-        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG100to200') | \
-        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG200to400') | \
-        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG400to600') | \
-        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG600')
+### mcortino
+files = nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J') | \
+        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG100') ###
+        #nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG10to100') | \
+        #nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG100to200') | \
+        #nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG200to400') | \
+        #nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG400to600') | \
+        #nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG600')
 
 samples['Wg'] = {
     'name': files,
     'weight': mcCommonWeightNoMatch + '*(Gen_ZGstar_mass <= 0)',
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 # DYGto2LG-1Jets_MLL-4to50_PTG-10to100_TuneCP5_13p6TeV_amcatnloFXFX-pythia8
@@ -333,61 +344,75 @@ samples['Wg'] = {
 # DYGto2LG-1Jets_MLL-50_PTG-400to600_TuneCP5_13p6TeV_amcatnloFXFX-pythia8
 # DYGto2LG-1Jets_MLL-50_PTG-600_TuneCP5_13p6TeV_amcatnloFXFX-pythia8
 
-files = nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-10to100') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-100to200') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-4to50_PTG-200') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-10to100') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-100to200') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-200to400') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-400to600') | \
-        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_MLL-50_PTG-600')
+
+### mcortino: should add Bin- between Jets and MLL?
+files = nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-4to50') | \
+        nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50') ###
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-4to50_PTG-10to100') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-4to50_PTG-100to200') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-4to50_PTG-200') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50_PTG-10to100') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50_PTG-100to200') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50_PTG-200to400') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50_PTG-400to600') | \
+        #nanoGetSampleFiles(mcDirectory, 'DYGto2LG-1Jets_Bin-MLL-50_PTG-600') | \
 
 samples['ZgS'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
-addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-4to50_PTG-10to100", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-4to50_PTG-100to200", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-4to50_PTG-200", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50_PTG-10to100", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50_PTG-100to200", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50_PTG-200to400", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50_PTG-400to600", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50_PTG-600", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+
+### mcortino
+addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-4to50", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-4to50_PTG-10to100", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-4to50_PTG-100to200", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-4to50_PTG-200", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50_PTG-10to100", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50_PTG-100to200", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50_PTG-200to400", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50_PTG-400to600", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'ZgS', "DYGto2LG-1Jets_MLL-50_PTG-600", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
 
 # WGtoLNuG-1Jets_PTG-*_TuneCP5_13p6TeV_amcatnloFXFX-pythia8
 
-files = nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG10to100') | \
-        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG100to200') | \
-        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG200to400') | \
-        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG400to600') | \
-        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG600')
+### mcortino
+files = nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J') | \
+        nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG100') ###
+        #nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG10to100') | \
+        #nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG100to200') | \
+        #nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG200to400') | \
+        #nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG400to600') | \
+        #nanoGetSampleFiles(mcDirectory, 'WGtoLNuG-1J_PTG600')
 
 samples['WgS'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
-addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG10to100", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG100to200", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG200to400", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG400to600", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
-addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG600", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+### mcortino
+addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG100", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG10to100", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG100to200", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG200to400", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG400to600", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
+#addSubSampleWeights(samples, 'WgS', "WGtoLNuG-1J_PTG600", "(Gen_ZGstar_mass > 0 && Gen_ZGstar_mass <= 4)")
 
 # WZto3LNu-2Jets_EW_TuneCP5_13p6TeV_madgraph-madspin-pythia8
 files =  nanoGetSampleFiles(mcDirectory, "WZJJ_EWK")
 samples['WZSJJ_EWK'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * (NLOsignalSFWZ)', ### mcortino: added NLO SF
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 addSubSampleWeights(samples, 'WZSJJ_EWK', "WZJJ_EWK", "(Gen_ZGstar_mass >= 4 && Gen_ZGstar_mass < 50)")    
@@ -400,8 +425,8 @@ samples['WZSJJ_QCD'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 addSubSampleWeights(samples, 'WZSJJ_QCD', "WZTo3LNu", "(Gen_ZGstar_mass >= 4 && Gen_ZGstar_mass < 50)")    
@@ -417,16 +442,16 @@ addSubSampleWeights(samples, 'WZSJJ_QCD', "WZJJ_Interference", "(Gen_ZGstar_mass
 files = nanoGetSampleFiles(mcDirectory, 'WWW') | \
         nanoGetSampleFiles(mcDirectory, 'WWZ') | \
         nanoGetSampleFiles(mcDirectory, 'WZZ') | \
-        nanoGetSampleFiles(mcDirectory, 'ZZZ') | \
-        nanoGetSampleFiles(mcDirectory, 'WZG')
+        nanoGetSampleFiles(mcDirectory, 'ZZZ') ###| \
+        ###nanoGetSampleFiles(mcDirectory, 'WZG') ### mcortino: file not found in the folder!
 
 
 samples['VVV'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 ##################
@@ -439,8 +464,8 @@ samples['ggH_hww'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 # VBFHto2Wto2L2Nu_Par-M-125_TuneCP5_13p6TeV_powheg-jhugen-pythia8
@@ -449,14 +474,14 @@ samples['qqH_hww'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
-files = nanoGetSampleFiles(mcDirectory, 'VH-HToNon2B') | \
-        nanoGetSampleFiles(mcDirectory, 'ttHToNonbb_M125') | \
-        nanoGetSampleFiles(mcDirectory, 'GluGluHToZZTo4L_M125') | \
-        nanoGetSampleFiles(mcDirectory, 'VBFHToTauTau_M125') | \
+ ### mcortino file not found:nanoGetSampleFiles(mcDirectory, 'VH-HToNon2B') | \
+        ### nanoGetSampleFiles(mcDirectory, 'GluGluHToZZTo4L_M125') | \ ### mcortino: not found
+        ####  nanoGetSampleFiles(mcDirectory, 'VBFHToTauTau_M125') | \ ### mcortino: problems with ps weights, [1] array
+files = nanoGetSampleFiles(mcDirectory, 'ttHToNonbb_M125') | \
         nanoGetSampleFiles(mcDirectory, 'VBFHToZZTo4L_M125') | \
         nanoGetSampleFiles(mcDirectory, 'GluGluHToTauTau_M125')
 
@@ -464,8 +489,8 @@ samples['higgs'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 # # OS WW
@@ -476,8 +501,8 @@ samples['OSWW'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 4000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 
@@ -485,55 +510,55 @@ samples['OSWW'] = {
 #############    SIGNALS  #################
 ###########################################
 
-#   WpWpJJ_EWK-QCD_TuneCP5_13p6TeV_madgraph-pythia8
-files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW')
-samples['VBS_SSWW'] = {
-    'name': files,
-    'weight': mcCommonWeight,
-    'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
-}
+# #   WpWpJJ_EWK-QCD_TuneCP5_13p6TeV_madgraph-pythia8
+# files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW')
+# samples['VBS_SSWW'] = {
+#     'name': files,
+#     'weight': mcCommonWeight,
+#     'MaxEventsPerJob': 2000000,
+#     'split': [40, 40, 20],
+#     'era': 1,
+# }
 
 
 # VBS-SSWW_PolarizationLL_TuneCP5_13p6TeV_madgraph-pythia8
 files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_LL')
 samples['VBS_SSWW_WWCM_LL'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * (NLOsignalSFWW)', ### mcortino: added NLO SF,
     'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 # VBS-SSWW_PolarizationTL_TuneCP5_13p6TeV_madgraph-pythia8
 files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_TL')
 samples['VBS_SSWW_WWCM_TL'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * (NLOsignalSFWW)', ### mcortino: added NLO SF,
     'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 # VBS-SSWW_PolarizationTT_TuneCP5_13p6TeV_madgraph-pythia8
 files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_TT')
 samples['VBS_SSWW_WWCM_TT'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * (NLOsignalSFWW)', ### mcortino: added NLO SF,
     'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 # WWto2L2Nu-2Jets_SS_noTop_EW_TuneCP5_13p6TeV_madgraph-pythia8
 files = nanoGetSampleFiles(mcDirectory, 'WpWpJJ_EWK_noTop')
 samples['WW_EWK'] = {
     'name': files,
-    'weight': mcCommonWeight,
+    'weight': mcCommonWeight + ' * (NLOsignalSFWW)', ### mcortino: added NLO SF,
     'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 # WWto2L2Nu-2Jets_SS_noTop_QCD_TuneCP5_13p6TeV_madgraph-pythia8
@@ -542,8 +567,8 @@ samples['WW_QCD'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 # SSWWJJ_Interference_TuneCP5_13p6TeV_madgraph-pythia8
@@ -552,8 +577,8 @@ samples['WW_Int'] = {
     'name': files,
     'weight': mcCommonWeight,
     'MaxEventsPerJob': 2000000,
-#    'splitParts': 10,
-#    'useParts'  : [0, 1, 2, 3],
+    'split': [40, 40, 20],
+    'era': 1,
 }
 
 ###########
@@ -606,4 +631,5 @@ for _, sd in DataRun:
         samples['Fake']['weights'].update({
             datatag: DataTrig[pd]
         })
+
 

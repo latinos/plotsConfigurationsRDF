@@ -17,7 +17,25 @@ supercut = (
     ' && (CleanJet_pt.size() > 1 ? abs(CleanJet_eta[1]) : 99) < 5.0'
 )
 
+cuts['supercut_only'] = 'true' ### mcortino: to count preselection yields
 
+cuts['preselections_WW'] = { ### mcortino
+    'expr': (
+        ' PuppiMET_pt > 30'
+        ' && zstar_max < 0.75'
+        ' && mjj > 500'
+        ' && detajj > 2.5'
+    ),
+}
+
+cuts['preselections_WZ'] = { ### mcortino
+    'expr': (
+        ' PuppiMET_pt > 30'
+        ' && zstar_max < 1.'
+        ' && mjj > 500'
+        ' && detajj > 2.5'
+    ),
+}
 
 # # ------------------------------------------------
 # # FR QCD Enriched Region
@@ -28,6 +46,7 @@ supercut = (
 #     'expr': (
 #         'bVeto'
 #         ' && PuppiMET_pt < 30'
+### missing ' && mtw1 < 20'?
 #         ' && !('
 #         '    Lepton_pt.size() == 2'
 #         '    && (Lepton_pdgId[0] + Lepton_pdgId[1]) == 0'
@@ -49,6 +68,7 @@ supercut = (
 #     'expr': (
 #         'bVeto'
 #         ' && PuppiMET_pt < 30'
+### missing ' && mtw1 < 20'?
 #         ' && Lepton_pt.size() == 2'
 #         ' && (Lepton_pdgId[0] + Lepton_pdgId[1]) == 0'
 #         ' && mll > 60 && mll < 120'
@@ -68,6 +88,7 @@ supercut = (
 #     'expr': (
 #         'bReq'
 #         ' && PuppiMET_pt < 30'
+### missing ' && mtw1 < 20'?
 #         ' && !('
 #         '    Lepton_pt.size() == 2'
 #         '    && (Lepton_pdgId[0] + Lepton_pdgId[1]) == 0'

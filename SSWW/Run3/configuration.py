@@ -1,7 +1,7 @@
 # example of configuration file
 
 tag = 'SSWW'
-tagger = '261012_Run3'
+tagger = '261125_2230'
 tag = tag + "_" + tagger
 
 # used by mkShape to define output directory for root files
@@ -48,7 +48,7 @@ lumi = 307.4
 
 # used by mkPlot to define output directory for plots
 # different from "outputDir" to do things more tidy
-outputDirPlots = './plots/' + tag +"_v3"
+outputDirPlots = './plots/' + tag #+"_v3"
 
 
 # used by mkDatacards to define output directory for datacards
