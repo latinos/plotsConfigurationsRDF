@@ -225,9 +225,17 @@ int main() {
     auto current_node = ROOT::RDF::RNode(varied_df);
 
 
+
+    //
+    // In RDataFrame, all variables must be defined before being plotted
+    // The pro of this is that they can be used also in cuts
+    //
+    // In case of already defined variables, for example "mll", and "mll" is already defined in the TTree,
+    // the code "SafeDefine" should handle this, and "Define" a variable only when needed
+    //
+
     //  Define variables
     current_node = SafeDefine(current_node, "events", "1");
-    current_node = SafeDefine(current_node, "ptj1", "CleanJet_pt.size() > 0 ? CleanJet_pt[0] : -9999.");
     current_node = SafeDefine(current_node, "pt1", "pt1");
     current_node = SafeDefine(current_node, "mll", "mll");
     current_node = current_node.Filter("  (Lepton_pdgId.size() > 0 ? Lepton_pt[0]: -99) > 25            && (Lepton_pdgId.size() > 1 ? Lepton_pt[1]: -99) > 10            && abs(Lepton_pdgId.size() > 0 ? Lepton_eta[0]: -99) < 2.5            && abs(Lepton_pdgId.size() > 1 ? Lepton_eta[1]: -99) < 2.5 ", "supercut");
@@ -363,6 +371,18 @@ int main() {
     list_of_variables_fold_1D.push_back(3);
     list_of_variables_1D.push_back("mll");
     list_of_variables_fold_1D.push_back(3);
+
+
+    //
+    // The variation for variable that first need to be defined must happen now
+    // after the variable is actually defined
+    //
+
+    
+    // variations for single variable (if available), for a varible that needs to be defined before and not yet in input ttree
+    varied_df = varied_df.Vary("myVariableMll", mll_updown, {"myVariableMll"}, {"Up", "Down"}, "nuisance_morph_myVariableMll");
+    // variations for single variable (if available), for a varible that needs to be defined before and not yet in input ttree  [end]
+
 
 
     // Variations + RunGraphs

@@ -47,6 +47,16 @@ nuisances['test_morph_mjj'] = {
 }
 
 
+nuisances['test_morph_myVariableMll'] = {
+  'name'     : 'nuisance_morph_myVariableMll',
+  'kind'     : 'functionUpDownNewVariable',
+  'type'     : 'shape',
+  'external' : 'code/morphmll.c',
+  'variable' : 'myVariableMll',
+  'function' : 'mll_updown',
+  'samples'  : dict((skey, ['1','1']) for skey in mcALL),
+}
+
 
 
 

@@ -192,6 +192,10 @@ aliases['myVariableMll'] = {
 #
 # if some variables are not defined but they are needed as inputs of the TMVA, define them!
 #
+# If a variable is defined also in "variables.py" be sure the definition is consistent.
+# The definition here in aliases.py superseeds any definition in variables.py
+#
+#
 
 aliases['ptj1'] = {
     'expr': 'CleanJet_pt.size() > 0 ? CleanJet_pt[0] : -9999.',
