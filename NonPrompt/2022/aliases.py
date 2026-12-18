@@ -24,7 +24,7 @@ aliases['LepWPCut'] = {
     'samples': ALL
 }
 
-aliases['LepWPLooseLooseCut'] = {
+aliases['LepWPTightLooseCut'] = {
     'expr': 'Lepton_pdgId.size() > 1'
             ' && (abs(Lepton_pdgId[0]) == 11 ? Lepton_isTightElectron_' + eleWP + '[0] : Lepton_isTightMuon_' + muWP + '[0])'
             ' && !(abs(Lepton_pdgId[1]) == 11 ? Lepton_isTightElectron_' + eleWP + '[1] : Lepton_isTightMuon_' + muWP + '[1])',

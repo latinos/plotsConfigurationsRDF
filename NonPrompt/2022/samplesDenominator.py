@@ -494,7 +494,7 @@ samples['WW_Int'] = {
 # ############
 samples['DATA'] = {
     'name': {},
-    'weight': 'LepWPLooseLoose*METFilter_DATA',
+    'weight': 'LepWPLooseLooseCut*METFilter_DATA',
     # 'weight': 'METFilter_DATA',
     'weights': {},
     'isData': ['all'],
