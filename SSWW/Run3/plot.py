@@ -44,6 +44,33 @@ palette = {
 def rgb(r, g, b):
     return ROOT.TColor.GetColor(r/255., g/255., b/255.)
 
+
+groupPlot['VBS_SSWW_WWCM_LL'] = {
+    'nameHR'  : 'SSWW LL',
+    'isSignal': 0,
+    'color'   : rgb(*palette["FerrariRed"]),
+    'samples' : ['VBS_SSWW_WWCM_LL'],
+    'fill'    : 1001,
+}
+
+groupPlot['VBS_SSWW_WWCM_TL'] = {
+    'nameHR'  : 'SSWW TL',
+    'isSignal': 0,
+    'color'   : rgb(*palette["LightRose"]),
+    'samples' : ['VBS_SSWW_WWCM_TL'],
+    'fill'    : 1001,
+}
+
+groupPlot['VBS_SSWW_WWCM_TT'] = {
+    'nameHR'  : 'SSWW TT',
+    'isSignal': 0,
+    'color'   : rgb(*palette["CrimsonSig"]),
+    'samples' : ['VBS_SSWW_WWCM_TT'],
+    'fill'    : 1001,
+}
+
+
+
 groupPlot['top'] = {
     'nameHR'  : 'top / t#bar{t} + tVx',
     'isSignal': 0,
@@ -100,13 +127,13 @@ groupPlot['Higgs'] = {
     'fill'    : 1001,
 }
 
-groupPlot['VBS SSWW'] = {
-    'nameHR'  : 'VBS SSWW',
-    'isSignal': 0,
-    'color'   : rgb(*palette["CrimsonSig"]),
-    'samples' : ['WW_EWK'],
-    'fill'    : 1001,
-}
+# groupPlot['VBS SSWW'] = {
+#     'nameHR'  : 'VBS SSWW',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["CrimsonSig"]),
+#     'samples' : ['WW_EWK'],
+#     'fill'    : 1001,
+# }
 
 groupPlot['QCD SSWW'] = {
     'nameHR'  : 'QCD SSWW',
@@ -115,6 +142,32 @@ groupPlot['QCD SSWW'] = {
     'samples' : ['WW_QCD', 'WW_Int'],
     'fill'    : 1001,
 }
+
+
+# groupPlot['VBS_SSWW_WWCM_TL'] = {
+#     'nameHR'  : 'SSWW TL',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["LightRose"]),
+#     'samples' : ['VBS_SSWW_WWCM_TL'],
+#     'fill'    : 1001,
+# }
+
+# groupPlot['VBS_SSWW_WWCM_TT'] = {
+#     'nameHR'  : 'SSWW TT',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["CrimsonSig"]),
+#     'samples' : ['VBS_SSWW_WWCM_TT'],
+#     'fill'    : 1001,
+# }
+
+# groupPlot['VBS_SSWW_WWCM_LL'] = {
+#     'nameHR'  : 'SSWW LL',
+#     'isSignal': 0,
+#     'color'   : rgb(*palette["FerrariRed"]),
+#     'samples' : ['VBS_SSWW_WWCM_LL'],
+#     'fill'    : 1001,
+# }
+
 
 # ------------------------------------------------
 # plot
@@ -127,12 +180,12 @@ groupPlot['QCD SSWW'] = {
 #     'scale'   : 1.0,
 # }
 
-plot['WW_EWK'] = {
-    'color'   : rgb(*palette["Violet"]),
-    'isSignal': 0,
-    'isData'  : 0,
-    'scale'   : 1.0,
-}
+# plot['WW_EWK'] = {
+#     'color'   : rgb(*palette["Violet"]),
+#     'isSignal': 0,
+#     'isData'  : 0,
+#     'scale'   : 1.0,
+# }
 
 plot['WW_QCD'] = {
     'color'   : rgb(*palette["Violet"]),
@@ -142,6 +195,28 @@ plot['WW_QCD'] = {
 }
 
 plot['WW_Int'] = {
+    'color'   : rgb(*palette["Violet"]),
+    'isSignal': 0,
+    'isData'  : 0,
+    'scale'   : 1.0,
+}
+
+
+plot['VBS_SSWW_WWCM_LL'] = {
+    'color'   : rgb(*palette["Violet"]),
+    'isSignal': 0,
+    'isData'  : 0,
+    'scale'   : 1.0,
+}
+
+plot['VBS_SSWW_WWCM_TL'] = {
+    'color'   : rgb(*palette["Violet"]),
+    'isSignal': 0,
+    'isData'  : 0,
+    'scale'   : 1.0,
+}
+
+plot['VBS_SSWW_WWCM_TT'] = {
     'color'   : rgb(*palette["Violet"]),
     'isSignal': 0,
     'isData'  : 0,
@@ -302,7 +377,7 @@ plot['DATA'] = {
     'color'   : 1,
     'isSignal': 0,
     'isData'  : 1,
-    'isBlind' : 0,
+    'isBlind' : 1,
     'scale'   : 1.0,
 }
 
@@ -310,6 +385,6 @@ plot['DATA'] = {
 # ------------------------------------------------
 # legend
 # ------------------------------------------------
-legend['lumi']   = 'L = 307.4 fb^{-1}'
+legend['lumi']   = 'L = 308.6 fb^{-1}'
 legend['sqrt']   = '#sqrt{s} = 13.6 TeV'
 legend['period'] = 5
