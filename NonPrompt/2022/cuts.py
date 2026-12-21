@@ -5,7 +5,9 @@
 supercut = '   Lepton_pdgId.size() > 1 \
             && Lepton_pdgId[0] * Lepton_pdgId[1] > 0 \
             && PuppiMET_pt>30 \
-            && tightCharge '
+            && tightCharge \
+            && Lepton_pt[0]>25 \
+            && Lepton_pt[1]>20 '
 
 
 #
