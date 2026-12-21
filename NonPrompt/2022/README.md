@@ -63,6 +63,12 @@ Hadd the root files:
     mkShapes.py  --pycfg=configurationLooseTight.py --hadd
     mkShapes.py  --pycfg=configurationTightLoose.py --hadd
 
+    cp rootFile/root_file_joined.root     root_file_joined_TT.root
+    cp rootFileLooseLoose/root_file_joined.root   root_file_joined_LL.root
+    cp rootFileLooseTight/root_file_joined.root   root_file_joined_LT.root
+    cp rootFileTightLoose/root_file_joined.root   root_file_joined_TL.root
+
+
 Plot:
 
     mkPlot.py  --pycfg=configuration.py
