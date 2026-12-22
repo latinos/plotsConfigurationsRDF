@@ -24,10 +24,64 @@ aliases['LepWPCut'] = {
     'samples': ALL
 }
 
+aliases['LepWPTightLooseCut'] = {
+    'expr': 'Lepton_pdgId.size() > 1'
+            ' && (abs(Lepton_pdgId[0]) == 11 ? Lepton_isTightElectron_' + eleWP + '[0] : Lepton_isTightMuon_' + muWP + '[0])'
+            ' && !(abs(Lepton_pdgId[1]) == 11 ? Lepton_isTightElectron_' + eleWP + '[1] : Lepton_isTightMuon_' + muWP + '[1])',
+    'samples': ALL
+}
+
+
+aliases['LepWPLooseTightCut'] = {
+    'expr': 'Lepton_pdgId.size() > 1'
+            ' && (abs(Lepton_pdgId[1]) == 11 ? Lepton_isTightElectron_' + eleWP + '[1] : Lepton_isTightMuon_' + muWP + '[1])'
+            ' && !(abs(Lepton_pdgId[0]) == 11 ? Lepton_isTightElectron_' + eleWP + '[0] : Lepton_isTightMuon_' + muWP + '[0])',
+    'samples': ALL
+}
+
+
+aliases['LepWPLooseLooseCut'] = {
+    'expr': 'Lepton_pdgId.size() > 1'
+            ' && !(abs(Lepton_pdgId[1]) == 11 ? Lepton_isTightElectron_' + eleWP + '[1] : Lepton_isTightMuon_' + muWP + '[1])'
+            ' && !(abs(Lepton_pdgId[0]) == 11 ? Lepton_isTightElectron_' + eleWP + '[0] : Lepton_isTightMuon_' + muWP + '[0])',
+    'samples': ALL
+}
+
+
+
 aliases['LepWPSF'] = {
     'expr': 'LepSF2l__ele_'+eleWP+'__mu_'+muWP,
     'samples': mcALL
 }
+
+aliases['tightCharge'] = {
+    'expr': 'Lepton_pdgId.size() > 1'
+            ' && (abs(Lepton_pdgId[0]) == 13 || Electron_tightCharge[Lepton_electronIdx[0]] == 2)'
+            ' && (abs(Lepton_pdgId[1]) == 13 || Electron_tightCharge[Lepton_electronIdx[1]] == 2)',
+    'samples': ALL
+}
+
+aliases['mumu'] = {
+    'expr': 'abs(Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) * abs(Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == 13*13',
+    'samples': ALL
+}
+
+aliases['ee'] = {
+    'expr': 'abs(Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) * abs(Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == 11*11',
+    'samples': ALL
+}
+
+
+aliases['emu'] = {
+    'expr': '(abs(Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) == 11) && (abs(Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == 13)',
+    'samples': ALL
+}
+
+aliases['mue'] = {
+    'expr': '(abs(Lepton_pdgId.size() > 0 ? Lepton_pdgId[0] : -99) == 13) && (abs(Lepton_pdgId.size() > 1 ? Lepton_pdgId[1]: -99) == 11)',
+    'samples': ALL
+}
+
 
 
 

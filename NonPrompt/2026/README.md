@@ -12,6 +12,10 @@ Histogram production
 Prepare the scripts:
 
     mkShapes.py  --pycfg=configuration.py
+    mkShapes.py  --pycfg=configurationDenominator.py
+    mkShapes.py  --pycfg=configurationLooseTight.py
+    mkShapes.py  --pycfg=configurationTightLoose.py
+
 
 NB: the preparation of the scripts will clean all the compiled code.
 
@@ -23,18 +27,46 @@ Compile the scripts on cluster:
 
     mkShapes.py  --pycfg=configuration.py     --parallelCompile
 
-Submit on batch system:
+Submit on batch system (if the excutable was not compiled, it will compile and then run):
 
     mkShapes.py  --pycfg=configuration.py --submitBatch
     mkShapes.py  --pycfg=configuration.py --submit
+
+    mkShapes.py  --pycfg=configuration.py --submitBatch
+    mkShapes.py  --pycfg=configurationDenominator.py --submitBatch
+    mkShapes.py  --pycfg=configurationLooseTight.py --submitBatch
+    mkShapes.py  --pycfg=configurationTightLoose.py --submitBatch
 
 Check if done:
 
     mkShapes.py  --pycfg=configuration.py --checkBatch
 
+    mkShapes.py  --pycfg=configuration.py --checkBatch
+    mkShapes.py  --pycfg=configurationDenominator.py --checkBatch
+    mkShapes.py  --pycfg=configurationLooseTight.py --checkBatch
+    mkShapes.py  --pycfg=configurationTightLoose.py --checkBatch
+
+Resubmit:
+
+    mkShapes.py  --pycfg=configuration.py --checkBatch --resubmit
+    mkShapes.py  --pycfg=configuration.py --resubmit
+
 Hadd the root files:
 
     mkShapes.py  --pycfg=configuration.py --hadd
+    mkShapes.py  --pycfg=configuration.py --haddBatch
+
+    mkShapes.py  --pycfg=configurationDenominator.py --hadd
+
+    mkShapes.py  --pycfg=configuration.py --hadd
+    mkShapes.py  --pycfg=configurationDenominator.py --hadd
+    mkShapes.py  --pycfg=configurationLooseTight.py --hadd
+    mkShapes.py  --pycfg=configurationTightLoose.py --hadd
+
+    cp rootFile/root_file_joined.root     root_file_joined_TT.root
+    cp rootFileLooseLoose/root_file_joined.root   root_file_joined_LL.root
+    cp rootFileLooseTight/root_file_joined.root   root_file_joined_LT.root
+    cp rootFileTightLoose/root_file_joined.root   root_file_joined_TL.root
 
 
 Plot:
@@ -46,6 +78,14 @@ Plot:
 
     mkPlot.py  --pycfg=configuration.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions
     mkPlot.py  --pycfg=configuration.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions  --silentMode
+
+
+    mkPlot.py  --pycfg=configurationDenominator.py  --showIntegralLegend 1 --skipMissingNuisance
+
+    mkPlot.py  --pycfg=configuration.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions
+    mkPlot.py  --pycfg=configurationDenominator.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions
+    mkPlot.py  --pycfg=configurationLooseTight.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions
+    mkPlot.py  --pycfg=configurationTightLoose.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions
 
 
 
