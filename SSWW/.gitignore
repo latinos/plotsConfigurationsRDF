@@ -1,0 +1,14 @@
+# scripts
+**/backup_configurations.py
+**/get_counts.py
+**/branch_check.py
+**/jsontotab.py
+
+# symlinks
+*/plots
+*/datacards
+*/snapshots
+*/rootFile
+
+# configuration archives
+**/configurations/**
