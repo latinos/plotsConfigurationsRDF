@@ -1,7 +1,7 @@
 # example of configuration file
 
 tag = 'SSWW'
-tagger = '261012_Run3'
+tagger = '261211_Run3_test'
 tag = tag + "_" + tagger
 
 # used by mkShape to define output directory for root files
@@ -33,22 +33,32 @@ nuisancesFile = 'nuisances.py'
 snapshotFile = 'snapshot.py'
 
 # luminosity to normalize to (in 1/fb)
-lumi = 307.4
+lumi = 308.631
 
-# 2022     lumi = 8.0
-# 2022EE   lumi = 26.7
-# 2023     lumi = 17.8
-# 2023BPix lumi = 9.5
-# 2024     lumi = 109.08
-# 2025     lumi = 110.48
-# 2026     lumi = 25.84
+# The sum of the seven years' own `lumi`, and nothing else: mkPlot does not
+# scale with it (mkPlot.py:570 -- the histograms are already scaled to
+# luminosity in mkShapes), so this is the number on the plots and in the
+# datacard header. Each year's configuration.py is the authority; when one of
+# them moves, this has to be summed again.
 #
-# 8.0 + 26.7 + 17.8 + 9.5 + 109.08 + 110.48
+# 2022       8.0
+# 2022EE    26.7
+# 2023      17.8
+# 2023BPix   9.451
+# 2024     110.11
+# 2025     110.73
+# 2026      25.84
+#
+# 8.0 + 26.7 + 17.8 + 9.451 + 110.11 + 110.73 + 25.84 = 308.631
+#
+# It read 307.4 until 2026-12-16, from a comment block holding the older
+# 2023BPix = 9.5, 2024 = 109.08 and 2025 = 110.48; those three account for
+# the 1.231 difference exactly.
 #
 
 # used by mkPlot to define output directory for plots
 # different from "outputDir" to do things more tidy
-outputDirPlots = './plots/' + tag +"_v3"
+outputDirPlots = './plots/' + tag + "v3Blind"
 
 
 # used by mkDatacards to define output directory for datacards

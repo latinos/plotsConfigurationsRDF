@@ -1,7 +1,9 @@
 # example of configuration file
 
 tag = 'SSWW'
-tagger = '261012_23Bpix'
+
+tagger = '261211_23Bpix'
+# tagger = '261012_23Bpix'
 
 # used by mkShape to define output directory for root files
 outputDir = 'rootFile/' + tagger
@@ -42,3 +44,8 @@ outputDirDatacard = 'datacards/' + tagger
 
 scripts_run_folder    = "${MY_PATH_JOBS}/2023Bpix/"+tag+"_"+tagger+"/run_scripts"
 script_batch_location = "${MY_PATH_JOBS}/2023Bpix/"+tag+"_"+tagger+"/batch_scripts"
+
+jobs_config = {
+    'submitBatch': {'jobFlavour': 'nextweek'},
+    'haddBatch':   {'jobFlavour': 'nextweek'},
+}
