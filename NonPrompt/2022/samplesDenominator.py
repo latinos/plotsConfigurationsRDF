@@ -431,39 +431,39 @@ samples['OSWW'] = {
 ############    SIGNALS  #################
 ##########################################
 
-#   WpWpJJ_EWK-QCD_TuneCP5_13p6TeV_madgraph-pythia8
-files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW')
-samples['VBS_SSWW'] = {
-    'name': files,
-    'weight': mcCommonWeight,
-    'MaxEventsPerJob': 500000,
-}
-
-#### polarized:
-
-# VBS-SSWW_PolarizationLL_TuneCP5_13p6TeV_madgraph-pythia8
-files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_LL')
-samples['VBS_SSWW_WWCM_LL'] = {
-    'name': files,
-    'weight': mcCommonWeight,
-    'MaxEventsPerJob': 500000,
-}
-
-# VBS-SSWW_PolarizationTL_TuneCP5_13p6TeV_madgraph-pythia8
-files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_TL')
-samples['VBS_SSWW_WWCM_TL'] = {
-    'name': files,
-    'weight': mcCommonWeight,
-    'MaxEventsPerJob': 500000,
-}
-
-# VBS-SSWW_PolarizationTT_TuneCP5_13p6TeV_madgraph-pythia8
-files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_TT')
-samples['VBS_SSWW_WWCM_TT'] = {
-    'name': files,
-    'weight': mcCommonWeight,
-    'MaxEventsPerJob': 500000,
-}
+# #   WpWpJJ_EWK-QCD_TuneCP5_13p6TeV_madgraph-pythia8
+# files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW')
+# samples['VBS_SSWW'] = {
+#     'name': files,
+#     'weight': mcCommonWeight,
+#     'MaxEventsPerJob': 500000,
+# }
+#
+# #### polarized:
+#
+# # VBS-SSWW_PolarizationLL_TuneCP5_13p6TeV_madgraph-pythia8
+# files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_LL')
+# samples['VBS_SSWW_WWCM_LL'] = {
+#     'name': files,
+#     'weight': mcCommonWeight,
+#     'MaxEventsPerJob': 500000,
+# }
+#
+# # VBS-SSWW_PolarizationTL_TuneCP5_13p6TeV_madgraph-pythia8
+# files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_TL')
+# samples['VBS_SSWW_WWCM_TL'] = {
+#     'name': files,
+#     'weight': mcCommonWeight,
+#     'MaxEventsPerJob': 500000,
+# }
+#
+# # VBS-SSWW_PolarizationTT_TuneCP5_13p6TeV_madgraph-pythia8
+# files = nanoGetSampleFiles(mcDirectory, 'VBS_SSWW_WWCM_TT')
+# samples['VBS_SSWW_WWCM_TT'] = {
+#     'name': files,
+#     'weight': mcCommonWeight,
+#     'MaxEventsPerJob': 500000,
+# }
 
 # WWto2L2Nu-2Jets_SS_noTop_EW_TuneCP5_13p6TeV_madgraph-pythia8
 files = nanoGetSampleFiles(mcDirectory, 'WpWpJJ_EWK_noTop')

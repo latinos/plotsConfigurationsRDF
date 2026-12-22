@@ -82,6 +82,13 @@ Plot:
 
     mkPlot.py  --pycfg=configurationDenominator.py  --showIntegralLegend 1 --skipMissingNuisance
 
+    mkPlot.py  --pycfg=configuration.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions
+    mkPlot.py  --pycfg=configurationDenominator.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions
+    mkPlot.py  --pycfg=configurationLooseTight.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions
+    mkPlot.py  --pycfg=configurationTightLoose.py  --showIntegralLegend 1 --skipMissingNuisance   --plotNormalizedDistributions
+
+
+
 
 Datacards:
 
